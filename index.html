@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TEKKLIFE — Professional Drone Services | Grenada & Caribbean</title>
+  <meta name="description" content="TEKKLIFE provides professional aerial drone photography and videography services in Grenada and the Caribbean. Real estate, events, construction, tourism, inspections & more.">
+  <meta name="keywords" content="drone services Grenada, aerial photography Caribbean, drone videography, real estate drone, construction monitoring, DJI Air 3S, TEKKLIFE">
+  <meta name="author" content="TEKKLIFE">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tekklife.com">
+  <meta property="og:title" content="TEKKLIFE — Professional Drone Services | Grenada & Caribbean">
+  <meta property="og:description" content="Cinematic 4K aerial solutions for real estate, events, construction, tourism & more. Serving Grenada and the Caribbean.">
+  <meta property="og:image" content="https://tekklife.com/og-image.jpg">
+
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://tekklife.com">
+  <meta property="twitter:title" content="TEKKLIFE — Professional Drone Services">
+  <meta property="twitter:description" content="Cinematic 4K aerial solutions for real estate, events, construction, tourism & more.">
+  <meta property="twitter:image" content="https://tekklife.com/og-image.jpg">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚁%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #050508; --bg-elevated: #0a0a10; --bg-muted: #101018; --bg-strong: #161620;
+      --text-primary: #f0f0f5; --text-secondary: #a0a0b8; --text-tertiary: #6e6e8a; --text-quaternary: #4a4a60;
+      --border: #1a1a2e; --border-light: #252540; --accent: #0066ff; --accent-glow: rgba(0,102,255,0.2); --accent-bright: #3385ff;
+      --font-sans: "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      --t-fast: 200ms; --t-med: 400ms; --ease-out: cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { font-family:var(--font-sans); background:var(--bg); color:var(--text-primary); min-height:100vh; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+    ::selection { background:var(--accent); color:white; }
+
+    #loader { position:fixed; inset:0; z-index:9999; background:var(--bg); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:32px; transition:opacity 0.8s var(--ease-out), visibility 0.8s; }
+    #loader.hidden { opacity:0; visibility:hidden; pointer-events:none; }
+    .loader-drone-wrap { position:relative; width:120px; height:120px; }
+    .loader-drone { width:100%; height:100%; animation:loaderHover 2s ease-in-out infinite, loaderFadeIn 0.6s ease-out; }
+    @keyframes loaderFadeIn { from{opacity:0;transform:scale(0.9)} to{opacity:1;transform:scale(1)} }
+    @keyframes loaderHover { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+    .loader-propeller { animation:spin 0.15s linear infinite; transform-origin:center; }
+    @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+    .loader-scan { position:absolute; top:50%; left:-20%; width:140%; height:2px; background:linear-gradient(90deg,transparent,var(--accent),transparent); opacity:0.6; animation:loaderScan 2s ease-in-out infinite; }
+    @keyframes loaderScan { 0%{transform:translateY(-40px);opacity:0} 20%{opacity:0.6} 80%{opacity:0.6} 100%{transform:translateY(40px);opacity:0} }
+    .loader-text { display:flex; flex-direction:column; align-items:center; gap:8px; animation:loaderTextIn 0.8s ease-out 0.3s both; }
+    @keyframes loaderTextIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+    .loader-brand { font-size:14px; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:var(--text-secondary); }
+    .loader-brand span { color:var(--accent); }
+    .loader-credit { font-size:13px; color:var(--text-quaternary); letter-spacing:0.02em; }
+    .loader-credit a { color:var(--text-tertiary); text-decoration:none; transition:color var(--t-fast); }
+    .loader-credit a:hover { color:var(--accent); }
+    @keyframes forceHideLoader { to { opacity:0; visibility:hidden; pointer-events:none; } }
+    #loader { animation:forceHideLoader 0.8s ease-out 3s forwards; }
+
+    nav { position:fixed; top:0; left:0; right:0; z-index:100; padding:20px 40px; display:flex; justify-content:space-between; align-items:center; background:linear-gradient(to bottom,rgba(5,5,8,0.9) 0%,transparent 100%); backdrop-filter:blur(12px); transition:all var(--t-fast) var(--ease-out); }
+    nav.scrolled { background:rgba(5,5,8,0.95); border-bottom:1px solid var(--border); padding:14px 40px; }
+    .logo { font-size:22px; font-weight:800; letter-spacing:0.08em; color:var(--text-primary); text-decoration:none; display:flex; align-items:center; gap:10px; }
+    .logo span { color:var(--accent); }
+    .logo-icon { width:32px; height:32px; border:2px solid var(--accent); border-radius:50%; display:flex; align-items:center; justify-content:center; position:relative; }
+    .logo-icon::before { content:""; width:8px; height:8px; background:var(--accent); border-radius:50%; box-shadow:0 0 12px var(--accent); }
+    .nav-links { display:flex; gap:32px; list-style:none; }
+    .nav-links a { color:var(--text-secondary); text-decoration:none; font-size:14px; font-weight:500; letter-spacing:0.02em; transition:color var(--t-fast); position:relative; }
+    .nav-links a::after { content:""; position:absolute; bottom:-4px; left:0; width:0; height:2px; background:var(--accent); transition:width var(--t-fast) var(--ease-out); }
+    .nav-links a:hover { color:var(--text-primary); }
+    .nav-links a:hover::after { width:100%; }
+    .mobile-menu-btn { display:none; background:none; border:none; color:var(--text-primary); cursor:pointer; padding:4px; }
+    .mobile-menu-btn svg { width:24px; height:24px; }
+
+    .mobile-nav { position:fixed; top:0; right:-100%; width:280px; height:100vh; background:var(--bg-elevated); border-left:1px solid var(--border); z-index:200; padding:80px 32px 32px; transition:right 0.4s var(--ease-out); display:flex; flex-direction:column; gap:24px; }
+    .mobile-nav.open { right:0; }
+    .mobile-nav a { color:var(--text-secondary); text-decoration:none; font-size:18px; font-weight:500; transition:color var(--t-fast); }
+    .mobile-nav a:hover { color:var(--accent); }
+    .mobile-nav-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:150; opacity:0; visibility:hidden; transition:all 0.3s; }
+    .mobile-nav-overlay.open { opacity:1; visibility:visible; }
+    .mobile-nav-close { position:absolute; top:20px; right:20px; background:none; border:none; color:var(--text-secondary); cursor:pointer; }
+
+    .hero-wrap { position:relative; width:100%; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:120px 24px 80px; overflow:hidden; }
+    .hero-bg { position:absolute; inset:0; z-index:0; pointer-events:none; }
+    .grid-overlay { position:absolute; inset:0; background-image:linear-gradient(to right,var(--border) 1px,transparent 1px),linear-gradient(to bottom,var(--border) 1px,transparent 1px); background-size:60px 60px; opacity:0.15; mask-image:radial-gradient(ellipse at 50% 40%,black 25%,transparent 70%); -webkit-mask-image:radial-gradient(ellipse at 50% 40%,black 25%,transparent 70%); }
+    .glow-orb { position:absolute; width:500px; height:500px; border-radius:50%; background:radial-gradient(circle,var(--accent-glow) 0%,transparent 65%); top:45%; left:50%; transform:translate(-50%,-50%); animation:pulse 7s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{transform:translate(-50%,-50%) scale(1);opacity:0.5} 50%{transform:translate(-50%,-50%) scale(1.2);opacity:0.8} }
+    .hero-content { position:relative; z-index:1; text-align:center; max-width:800px; display:flex; flex-direction:column; align-items:center; gap:24px; }
+    .badge { display:inline-flex; align-items:center; gap:8px; padding:8px 20px; border-radius:999px; border:1px solid var(--border-light); font-size:13px; font-weight:500; color:var(--text-secondary); letter-spacing:0.05em; background:rgba(22,22,32,0.6); text-transform:uppercase; }
+    .badge::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--accent); box-shadow:0 0 8px var(--accent); animation:blink 2.5s ease-in-out infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    .hero-title { font-size:64px; font-weight:800; line-height:1.05; letter-spacing:-0.03em; color:var(--text-primary); margin:0; }
+    .hero-title .accent { color:var(--accent); }
+    .hero-sub { font-size:20px; line-height:1.6; color:var(--text-secondary); margin:0; max-width:540px; font-weight:400; }
+    .hero-cta { display:flex; gap:14px; margin-top:8px; flex-wrap:wrap; justify-content:center; }
+    .btn { padding:16px 36px; border-radius:12px; font-size:15px; font-weight:600; font-family:inherit; cursor:pointer; transition:all var(--t-fast) var(--ease-out); border:none; outline:none; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:8px; letter-spacing:0.01em; }
+    .btn-primary { background:var(--accent); color:white; box-shadow:0 4px 24px rgba(0,102,255,0.3); }
+    .btn-primary:hover { background:var(--accent-bright); transform:translateY(-2px); box-shadow:0 8px 32px rgba(0,102,255,0.4); }
+    .btn-ghost { background:transparent; color:var(--text-primary); border:1px solid var(--border-light); }
+    .btn-ghost:hover { background:var(--bg-muted); border-color:var(--text-quaternary); transform:translateY(-2px); }
+    .specs-row { display:flex; align-items:center; gap:0; margin-top:48px; padding:28px 40px; border-radius:16px; border:1px solid var(--border); background:rgba(16,16,24,0.7); backdrop-filter:blur(12px); flex-wrap:wrap; justify-content:center; }
+    .spec-item { display:flex; flex-direction:column; align-items:center; gap:8px; padding:0 32px; min-width:100px; }
+    .spec-val { font-size:32px; font-weight:700; color:var(--text-primary); line-height:1; font-variant-numeric:tabular-nums; }
+    .spec-unit { font-size:14px; font-weight:500; color:var(--accent); margin-left:3px; }
+    .spec-label { font-size:12px; color:var(--text-quaternary); text-transform:uppercase; letter-spacing:0.08em; font-weight:500; }
+    .spec-divider { width:1px; height:48px; background:var(--border); }
+    .drone-visual { position:relative; z-index:1; margin-top:48px; width:100%; max-width:560px; display:flex; justify-content:center; }
+    .drone-svg { width:100%; max-width:460px; height:auto; filter:drop-shadow(0 30px 60px rgba(0,0,0,0.5)); animation:hover 5s ease-in-out infinite; }
+    @keyframes hover { 0%,100%{transform:translateY(0) rotate(0deg)} 25%{transform:translateY(-8px) rotate(0.5deg)} 75%{transform:translateY(-4px) rotate(-0.5deg)} }
+    .scan-line { animation:scan 3.5s linear infinite; }
+    @keyframes scan { 0%{opacity:0;transform:translateY(-70px)} 15%{opacity:0.5} 85%{opacity:0.5} 100%{opacity:0;transform:translateY(70px)} }
+    .scroll-hint { position:absolute; bottom:28px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:8px; color:var(--text-quaternary); font-size:12px; letter-spacing:0.05em; animation:fadeBounce 2.5s ease-in-out infinite; }
+    .scroll-hint svg { width:20px; height:20px; }
+    @keyframes fadeBounce { 0%,100%{opacity:0.3;transform:translateX(-50%) translateY(0)} 50%{opacity:0.8;transform:translateX(-50%) translateY(5px)} }
+
+    section { position:relative; width:100%; padding:100px 24px; }
+    .container { max-width:1200px; margin:0 auto; position:relative; z-index:1; }
+    .section-header { text-align:center; margin-bottom:64px; }
+    .section-label { display:inline-block; font-size:12px; font-weight:600; color:var(--accent); text-transform:uppercase; letter-spacing:0.15em; margin-bottom:16px; }
+    .section-title { font-size:42px; font-weight:700; letter-spacing:-0.02em; color:var(--text-primary); margin-bottom:16px; line-height:1.2; }
+    .section-desc { font-size:18px; color:var(--text-secondary); max-width:600px; margin:0 auto; line-height:1.6; }
+    .fade-in { opacity:0; transform:translateY(30px); transition:opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out); }
+    .fade-in.visible { opacity:1; transform:translateY(0); }
+
+    #about { background:var(--bg-elevated); }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+    .about-text h3 { font-size:32px; font-weight:700; margin-bottom:20px; line-height:1.3; }
+    .about-text p { font-size:16px; color:var(--text-secondary); line-height:1.8; margin-bottom:16px; }
+    .about-features { display:flex; flex-direction:column; gap:16px; margin-top:28px; }
+    .about-feature { display:flex; align-items:flex-start; gap:14px; }
+    .about-feature-icon { width:40px; height:40px; border-radius:10px; background:rgba(0,102,255,0.1); border:1px solid rgba(0,102,255,0.2); display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--accent); }
+    .about-feature-text h4 { font-size:15px; font-weight:600; margin-bottom:4px; }
+    .about-feature-text p { font-size:14px; color:var(--text-tertiary); margin:0; line-height:1.5; }
+    .about-visual { position:relative; border-radius:20px; overflow:hidden; border:1px solid var(--border); background:var(--bg-muted); aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; }
+    .about-visual::before { content:""; position:absolute; inset:0; background:radial-gradient(circle at 30% 30%,var(--accent-glow),transparent 60%); }
+
+    #services { background:var(--bg); }
+    .services-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+    .service-card { background:var(--bg-elevated); border:1px solid var(--border); border-radius:16px; padding:28px; transition:all var(--t-med) var(--ease-out); cursor:default; position:relative; overflow:hidden; }
+    .service-card::before { content:""; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--accent),transparent); opacity:0; transition:opacity var(--t-med); }
+    .service-card:hover { transform:translateY(-6px); border-color:var(--border-light); box-shadow:0 20px 48px rgba(0,0,0,0.4); }
+    .service-card:hover::before { opacity:1; }
+    .service-num { font-size:13px; font-weight:700; color:var(--accent); margin-bottom:12px; letter-spacing:0.05em; }
+    .service-icon { width:44px; height:44px; border-radius:12px; background:rgba(0,102,255,0.08); border:1px solid rgba(0,102,255,0.15); display:flex; align-items:center; justify-content:center; margin-bottom:16px; color:var(--accent); }
+    .service-card h3 { font-size:17px; font-weight:600; margin-bottom:12px; color:var(--text-primary); }
+    .service-card ul { list-style:none; display:flex; flex-direction:column; gap:8px; }
+    .service-card li { font-size:13px; color:var(--text-tertiary); display:flex; align-items:flex-start; gap:8px; line-height:1.4; }
+    .service-card li::before { content:"✓"; color:var(--accent); font-weight:700; flex-shrink:0; margin-top:1px; }
+
+    #portfolio { background:var(--bg-elevated); }
+    .portfolio-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .portfolio-item { position:relative; border-radius:16px; overflow:hidden; border:1px solid var(--border); background:var(--bg-muted); aspect-ratio:16/10; cursor:pointer; transition:all var(--t-med) var(--ease-out); }
+    .portfolio-item:hover { transform:translateY(-4px); border-color:var(--border-light); box-shadow:0 16px 40px rgba(0,0,0,0.4); }
+    .portfolio-item img, .portfolio-item video { width:100%; height:100%; object-fit:cover; display:block; transition:transform var(--t-med); }
+    .portfolio-item:hover img, .portfolio-item:hover video { transform:scale(1.05); }
+    .portfolio-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(5,5,8,0.9) 0%,transparent 60%); display:flex; flex-direction:column; justify-content:flex-end; padding:24px; opacity:0; transition:opacity var(--t-fast); }
+    .portfolio-item:hover .portfolio-overlay { opacity:1; }
+    .portfolio-overlay h4 { font-size:16px; font-weight:600; margin-bottom:4px; }
+    .portfolio-overlay p { font-size:13px; color:var(--text-tertiary); }
+    .portfolio-note { text-align:center; margin-top:32px; color:var(--text-quaternary); font-size:14px; }
+    .portfolio-note a { color:var(--accent); text-decoration:none; }
+    .portfolio-note a:hover { text-decoration:underline; }
+
+    #why-us { background:var(--bg); }
+    .why-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+    .why-card { text-align:center; padding:40px 24px; border-radius:16px; background:var(--bg-elevated); border:1px solid var(--border); transition:all var(--t-fast) var(--ease-out); }
+    .why-card:hover { border-color:var(--border-light); transform:translateY(-4px); }
+    .why-icon { width:56px; height:56px; border-radius:16px; background:rgba(0,102,255,0.08); border:1px solid rgba(0,102,255,0.15); display:flex; align-items:center; justify-content:center; margin:0 auto 20px; color:var(--accent); }
+    .why-card h3 { font-size:18px; font-weight:600; margin-bottom:10px; }
+    .why-card p { font-size:14px; color:var(--text-tertiary); line-height:1.6; }
+
+    #contact { background:var(--bg-elevated); }
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start; }
+    .contact-info h3 { font-size:28px; font-weight:700; margin-bottom:12px; }
+    .contact-info > p { color:var(--text-secondary); margin-bottom:32px; line-height:1.6; }
+    .contact-item { display:flex; align-items:flex-start; gap:16px; margin-bottom:24px; }
+    .contact-item-icon { width:48px; height:48px; border-radius:12px; background:rgba(0,102,255,0.08); border:1px solid rgba(0,102,255,0.15); display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--accent); }
+    .contact-item-text h4 { font-size:14px; font-weight:600; color:var(--text-tertiary); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:4px; }
+    .contact-item-text p, .contact-item-text a { font-size:16px; color:var(--text-primary); text-decoration:none; font-weight:500; transition:color var(--t-fast); }
+    .contact-item-text a:hover { color:var(--accent); }
+    .contact-form { background:var(--bg); border:1px solid var(--border); border-radius:20px; padding:40px; }
+    .form-group { margin-bottom:20px; }
+    .form-group label { display:block; font-size:13px; font-weight:600; color:var(--text-secondary); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.05em; }
+    .form-group input, .form-group textarea, .form-group select { width:100%; padding:14px 16px; border-radius:10px; border:1px solid var(--border); background:var(--bg-elevated); color:var(--text-primary); font-family:inherit; font-size:15px; transition:all var(--t-fast); outline:none; }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(0,102,255,0.1); }
+    .form-group textarea { min-height:120px; resize:vertical; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .contact-form .btn-primary { width:100%; margin-top:8px; }
+    .form-status { margin-top:16px; padding:12px 16px; border-radius:10px; font-size:14px; font-weight:500; display:none; }
+    .form-status.success { display:block; background:rgba(0,200,100,0.1); border:1px solid rgba(0,200,100,0.3); color:#4ade80; }
+    .form-status.error { display:block; background:rgba(255,80,80,0.1); border:1px solid rgba(255,80,80,0.3); color:#f87171; }
+    .direct-email-fallback { text-align:center; margin-top:16px; font-size:13px; color:var(--text-quaternary); }
+    .direct-email-fallback a { color:var(--accent); text-decoration:none; }
+
+    footer { background:var(--bg); border-top:1px solid var(--border); padding:48px 24px 32px; }
+    .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr 1fr; gap:40px; max-width:1200px; margin:0 auto 48px; }
+    .footer-brand p { color:var(--text-tertiary); font-size:14px; line-height:1.7; margin-top:12px; }
+    .footer-col h4 { font-size:13px; font-weight:600; color:var(--text-primary); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:20px; }
+    .footer-col ul { list-style:none; display:flex; flex-direction:column; gap:12px; }
+    .footer-col a { color:var(--text-tertiary); text-decoration:none; font-size:14px; transition:color var(--t-fast); }
+    .footer-col a:hover { color:var(--accent); }
+    .footer-bottom { max-width:1200px; margin:0 auto; padding-top:24px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; color:var(--text-quaternary); font-size:13px; flex-wrap:wrap; gap:12px; }
+    .footer-bottom a { color:var(--text-tertiary); text-decoration:none; transition:color var(--t-fast); }
+    .footer-bottom a:hover { color:var(--accent); }
+
+    .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.8); z-index:300; display:flex; align-items:center; justify-content:center; padding:24px; opacity:0; visibility:hidden; transition:all 0.3s; }
+    .modal-overlay.open { opacity:1; visibility:visible; }
+    .modal { background:var(--bg-elevated); border:1px solid var(--border); border-radius:20px; max-width:640px; width:100%; max-height:80vh; overflow-y:auto; padding:40px; position:relative; }
+    .modal-close { position:absolute; top:16px; right:16px; width:36px; height:36px; border-radius:10px; background:var(--bg-muted); border:1px solid var(--border); color:var(--text-secondary); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all var(--t-fast); }
+    .modal-close:hover { border-color:var(--accent); color:var(--text-primary); }
+    .modal h2 { font-size:24px; font-weight:700; margin-bottom:16px; }
+    .modal h3 { font-size:16px; font-weight:600; margin:24px 0 8px; color:var(--text-secondary); }
+    .modal p { font-size:14px; color:var(--text-tertiary); line-height:1.7; margin-bottom:12px; }
+
+    @media (max-width:1024px) {
+      .services-grid { grid-template-columns:repeat(2,1fr); }
+      .portfolio-grid { grid-template-columns:repeat(2,1fr); }
+      .why-grid { grid-template-columns:repeat(2,1fr); }
+      .footer-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:768px) {
+      nav { padding:16px 20px; }
+      nav.scrolled { padding:12px 20px; }
+      .nav-links { display:none; }
+      .mobile-menu-btn { display:block; }
+      .hero-title { font-size:42px; }
+      .hero-sub { font-size:17px; }
+      .specs-row { padding:20px 16px; gap:16px 0; }
+      .spec-item { padding:0 16px; min-width:80px; }
+      .spec-val { font-size:26px; }
+      .spec-divider { display:none; }
+      .hero-cta { flex-direction:column; width:100%; }
+      .btn { width:100%; }
+      .section-title { font-size:32px; }
+      section { padding:70px 20px; }
+      .about-grid { grid-template-columns:1fr; gap:40px; }
+      .services-grid { grid-template-columns:1fr; }
+      .portfolio-grid { grid-template-columns:1fr; }
+      .why-grid { grid-template-columns:1fr; }
+      .contact-grid { grid-template-columns:1fr; }
+      .form-row { grid-template-columns:1fr; }
+      .footer-grid { grid-template-columns:1fr; gap:32px; }
+      .footer-bottom { flex-direction:column; text-align:center; }
+      .modal { padding:24px; }
+    }
+  </style>
+  <base target="_blank">
+<base target="_blank">
+<base target="_blank">
+</head>
+<body>
+
+  <div id="loader">
+    <div class="loader-drone-wrap">
+      <svg class="loader-drone" viewBox="0 0 120 120" fill="none">
+        <rect x="20" y="55" width="30" height="6" rx="3" fill="#1e1e2e"/>
+        <rect x="70" y="55" width="30" height="6" rx="3" fill="#1e1e2e"/>
+        <rect x="15" y="70" width="35" height="7" rx="3.5" fill="#252540"/>
+        <rect x="70" y="70" width="35" height="7" rx="3.5" fill="#252540"/>
+        <circle cx="15" cy="73.5" r="8" fill="#1a1a2e" stroke="#252540" stroke-width="1"/>
+        <circle cx="105" cy="73.5" r="8" fill="#1a1a2e" stroke="#252540" stroke-width="1"/>
+        <circle cx="22" cy="58" r="7" fill="#1a1a2e" stroke="#252540" stroke-width="1"/>
+        <circle cx="98" cy="58" r="7" fill="#1a1a2e" stroke="#252540" stroke-width="1"/>
+        <ellipse cx="15" cy="73.5" rx="16" ry="2.5" fill="none" stroke="#0066ff" stroke-width="0.6" opacity="0.3" class="loader-propeller"/>
+        <ellipse cx="105" cy="73.5" rx="16" ry="2.5" fill="none" stroke="#0066ff" stroke-width="0.6" opacity="0.3" class="loader-propeller"/>
+        <ellipse cx="22" cy="58" rx="14" ry="2" fill="none" stroke="#0066ff" stroke-width="0.6" opacity="0.3" class="loader-propeller"/>
+        <ellipse cx="98" cy="58" rx="14" ry="2" fill="none" stroke="#0066ff" stroke-width="0.6" opacity="0.3" class="loader-propeller"/>
+        <path d="M40 50 Q60 40 80 50 L85 65 Q60 75 35 65 Z" fill="#161620" stroke="#252540" stroke-width="1"/>
+        <rect x="50" y="62" width="20" height="16" rx="6" fill="#0a0a10" stroke="#252540" stroke-width="1"/>
+        <circle cx="60" cy="68" r="4" fill="#f0f0f5" opacity="0.9"/>
+        <circle cx="60" cy="68" r="2.5" fill="#0066ff" opacity="0.6"/>
+        <circle cx="60" cy="68" r="1.2" fill="#f0f0f5"/>
+        <circle cx="45" cy="52" r="2.5" fill="#f0f0f5" opacity="0.8"/>
+        <circle cx="75" cy="52" r="2.5" fill="#f0f0f5" opacity="0.8"/>
+        <circle cx="15" cy="62" r="1.5" fill="#0066ff" opacity="0.9"><animate attributeName="opacity" values="0.9;0.3;0.9" dur="2s" repeatCount="indefinite"/></circle>
+        <circle cx="105" cy="62" r="1.5" fill="#0066ff" opacity="0.9"><animate attributeName="opacity" values="0.9;0.3;0.9" dur="2s" repeatCount="indefinite"/></circle>
+      </svg>
+      <div class="loader-scan"></div>
+    </div>
+    <div class="loader-text">
+      <div class="loader-brand">TEKK<span>LIFE</span></div>
+      <div class="loader-credit">made by <a href="https://instagram.com/Zetavanti" target="_blank" rel="noopener">@Zetavanti</a></div>
+    </div>
+  </div>
+
+  <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+  <div class="mobile-nav" id="mobileNav">
+    <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <a href="#about" class="mobile-nav-link">About</a>
+    <a href="#services" class="mobile-nav-link">Services</a>
+    <a href="#portfolio" class="mobile-nav-link">Portfolio</a>
+    <a href="#why-us" class="mobile-nav-link">Why Us</a>
+    <a href="#contact" class="mobile-nav-link">Contact</a>
+  </div>
+
+  <nav id="navbar">
+    <a href="#" class="logo">
+      <div class="logo-icon"></div>
+      TEKK<span>LIFE</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#why-us">Why Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+  </nav>
+
+  <section class="hero-wrap">
+    <div class="hero-bg">
+      <div class="grid-overlay"></div>
+      <div class="glow-orb"></div>
+    </div>
+    <div class="hero-content">
+      <div class="badge">Powered by DJI Air 3S</div>
+      <h1 class="hero-title">See More.<br><span class="accent">Achieve More.</span></h1>
+      <p class="hero-sub">Professional aerial solutions for every vision. From the ground to the sky — we deliver stunning results that speak for your brand, project, or vision.</p>
+      <div class="hero-cta">
+        <a href="#services" class="btn btn-primary">Explore Services</a>
+        <a href="#contact" class="btn btn-ghost">Get a Quote</a>
+      </div>
+      <div class="specs-row">
+        <div class="spec-item"><div class="spec-val">4K<span class="spec-unit">/60</span></div><div class="spec-label">Cinematic Quality</div></div>
+        <div class="spec-divider"></div>
+        <div class="spec-item"><div class="spec-val">45<span class="spec-unit">min</span></div><div class="spec-label">Flight Time</div></div>
+        <div class="spec-divider"></div>
+        <div class="spec-item"><div class="spec-val">20<span class="spec-unit">km</span></div><div class="spec-label">Transmission</div></div>
+        <div class="spec-divider"></div>
+        <div class="spec-item"><div class="spec-val">O4</div><div class="spec-label">OcuSync</div></div>
+      </div>
+    </div>
+    <div class="drone-visual">
+      <svg viewBox="0 0 400 240" class="drone-svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a1a2e" stop-opacity="0.8"/><stop offset="100%" stop-color="#0a0a10" stop-opacity="0.3"/></linearGradient>
+          <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0066ff" stop-opacity="0.3"/><stop offset="100%" stop-color="#0066ff" stop-opacity="0.05"/></linearGradient>
+        </defs>
+        <rect x="80" y="100" width="100" height="12" rx="6" fill="#161620" opacity="0.6"/>
+        <rect x="220" y="100" width="100" height="12" rx="6" fill="#161620" opacity="0.6"/>
+        <rect x="60" y="130" width="110" height="14" rx="7" fill="#1e1e2e" opacity="0.8"/>
+        <rect x="230" y="130" width="110" height="14" rx="7" fill="#1e1e2e" opacity="0.8"/>
+        <circle cx="55" cy="137" r="14" fill="#1a1a2e" stroke="#252540" stroke-width="1"/>
+        <circle cx="345" cy="137" r="14" fill="#1a1a2e" stroke="#252540" stroke-width="1"/>
+        <circle cx="75" cy="106" r="12" fill="#1a1a2e" stroke="#252540" stroke-width="1"/>
+        <circle cx="325" cy="106" r="12" fill="#1a1a2e" stroke="#252540" stroke-width="1"/>
+        <ellipse cx="55" cy="137" rx="28" ry="4" fill="none" stroke="#0066ff" stroke-width="0.8" opacity="0.3"/>
+        <ellipse cx="345" cy="137" rx="28" ry="4" fill="none" stroke="#0066ff" stroke-width="0.8" opacity="0.3"/>
+        <ellipse cx="75" cy="106" rx="24" ry="3.5" fill="none" stroke="#0066ff" stroke-width="0.8" opacity="0.3"/>
+        <ellipse cx="325" cy="106" rx="24" ry="3.5" fill="none" stroke="#0066ff" stroke-width="0.8" opacity="0.3"/>
+        <path d="M140 90 Q200 70 260 90 L270 120 Q200 140 130 120 Z" fill="url(#bodyGrad)" stroke="#252540" stroke-width="1"/>
+        <path d="M140 90 Q200 70 260 90 L270 120 Q200 140 130 120 Z" fill="url(#accentGrad)"/>
+        <rect x="175" y="125" width="50" height="35" rx="10" fill="#161620" stroke="#252540" stroke-width="1"/>
+        <rect x="180" y="130" width="40" height="28" rx="8" fill="#0a0a10" stroke="#252540" stroke-width="1"/>
+        <circle cx="200" cy="140" r="7" fill="#f0f0f5" opacity="0.9"/>
+        <circle cx="200" cy="140" r="5" fill="#0066ff" opacity="0.6"/>
+        <circle cx="200" cy="140" r="2.5" fill="#f0f0f5"/>
+        <circle cx="200" cy="155" r="7" fill="#f0f0f5" opacity="0.9"/>
+        <circle cx="200" cy="155" r="5" fill="#0066ff" opacity="0.6"/>
+        <circle cx="200" cy="155" r="2.5" fill="#f0f0f5"/>
+        <circle cx="165" cy="95" r="4" fill="#f0f0f5" opacity="0.8"/>
+        <circle cx="235" cy="95" r="4" fill="#f0f0f5" opacity="0.8"/>
+        <circle cx="55" cy="125" r="2.5" fill="#0066ff" opacity="0.9"><animate attributeName="opacity" values="0.9;0.3;0.9" dur="2s" repeatCount="indefinite"/></circle>
+        <circle cx="345" cy="125" r="2.5" fill="#0066ff" opacity="0.9"><animate attributeName="opacity" values="0.9;0.3;0.9" dur="2s" repeatCount="indefinite"/></circle>
+        <path d="M160 160 L155 185" stroke="#161620" stroke-width="3" stroke-linecap="round"/>
+        <path d="M240 160 L245 185" stroke="#161620" stroke-width="3" stroke-linecap="round"/>
+        <rect x="148" y="183" width="16" height="4" rx="2" fill="#252540"/>
+        <rect x="236" y="183" width="16" height="4" rx="2" fill="#252540"/>
+        <line x1="0" y1="140" x2="400" y2="140" stroke="#0066ff" stroke-width="0.5" opacity="0.4" class="scan-line"/>
+      </svg>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll to explore</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-label">About Us</div>
+        <h2 class="section-title">Capturing Perspectives<br>That Make an Impact</h2>
+        <p class="section-desc">From the ground to the sky — we deliver stunning aerial results for your brand, project, or vision.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-text fade-in">
+          <h3>Professional Aerial Solutions for Every Vision</h3>
+          <p>TEKKLIFE is a premier drone services company based in Grenada, serving the entire Caribbean region. We specialize in high-quality aerial footage, precise data collection, and stunning visual storytelling.</p>
+          <p>Equipped with the industry-leading DJI Air 3S, we deliver cinematic 4K/60fps footage with obstacle avoidance, precise navigation, and up to 45 minutes of flight time per session.</p>
+          <div class="about-features">
+            <div class="about-feature">
+              <div class="about-feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+              <div class="about-feature-text"><h4>Licensed & Insured</h4><p>Fully certified drone operators with comprehensive insurance coverage for all projects.</p></div>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+              <div class="about-feature-text"><h4>Fast Turnaround</h4><p>Quick project completion without compromising on quality or attention to detail.</p></div>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+              <div class="about-feature-text"><h4>Professional Equipment</h4><p>State-of-the-art DJI Air 3S with 4K cameras, obstacle avoidance, and O4 transmission.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="about-visual fade-in">
+          <svg width="200" height="200" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1" opacity="0.3">
+            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-label">What We Do</div>
+        <h2 class="section-title">Our Drone Services</h2>
+        <p class="section-desc">Comprehensive aerial solutions tailored to your industry and project needs.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card fade-in">
+          <div class="service-num">01</div>
+          <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 22h20M2 6h20M2 10h20M2 14h20M2 18h20"/></svg></div>
+          <h3>Construction & Infrastructure</h3>
+          <ul><li>Project Progress Monitoring</li><li>Roads, Bridges & Highways</li><li>Site Documentation</li><li>Before & After Comparisons</li><li>Volume & Stockpile Tracking</li></ul>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-num">02</div>
+          <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+          <h3>Real Estate</h3>
+          <ul><li>Property Photography</li><li>Luxury Home Showcase</li><li>Land for Sale</li><li>Residential & Commercial</li><li>High-Impact Marketing</li></ul>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-num">03</div>
+          <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div>
+          <h3>Tourism & Hospitality</h3>
+          <ul><li>Resorts, Hotels & Villas</li><li>Beaches & Attractions</li><li>Tourism Promotions</li><li>Airbnb & Vacation Rentals</li><li>Local Destinations</li></ul>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-num">04</div>
+          <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg></div>
+          <h3>Business Marketing</h3>
+          <ul><li>Promotional Videos</li><li>Business Overviews</li><li>Brand Storytelling</li><li>Products & Services</li><li>Social Media Content</li></ul>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-num">05</div>
+          <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+          <h3>Events</h3>
+          <ul><li>Weddings & Celebrations</li><li>Corporate Events</li><li>Festivals & Community Events</li><li>Sports & Competitions</li><li>Concerts & Parties</li></ul>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-num">06</div>
+          <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
+          <h3>Inspections</h3>
+          <ul><li>Roof Inspections</li><li>Building & Structural Checks</li><li>Solar Panel Inspections</li><li>Storm Damage Assessment</li><li>Safe, Detailed, Efficient</li></ul>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-num">07</div>
+          <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="1 6 1 22 8 18 16 22 21 18 21 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg></div>
+          <h3>Land & Development</h3>
+          <ul><li>Land Mapping & Overviews</li><li>Development Site Tracking</li><li>Property Boundary Views</li><li>Topographic Overviews</li><li>Planning & Documentation</li></ul>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-num">08</div>
+          <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2a10 10 0 0 0-10 10c0 5.523 4.477 10 10 10s10-4.477 10-10A10 10 0 0 0 12 2z"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+          <h3>Marine</h3>
+          <ul><li>Ports, Harbors & Marinas</li><li>Boats, Yachts & Vessels</li><li>Coastal & Beach Footage</li><li>Marine Operations</li><li>Dock & Infrastructure Views</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-label">Our Work</div>
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-desc">Real aerial captures from our infrastructure and construction projects across Grenada. Hover to see project details.</p>
+      </div>
+      <div class="portfolio-grid">
+        <div class="portfolio-item fade-in">
+          <img src="portfolio-convoy.jpg" alt="Construction Convoy" loading="lazy">
+          <div class="portfolio-overlay">
+            <h4>Construction Convoy</h4>
+            <p>Infrastructure — Grenada</p>
+          </div>
+        </div>
+        <div class="portfolio-item fade-in">
+          <img src="portfolio-transport.jpg" alt="Heavy Equipment Transport" loading="lazy">
+          <div class="portfolio-overlay">
+            <h4>Heavy Equipment Transport</h4>
+            <p>Infrastructure — St. George's</p>
+          </div>
+        </div>
+        <div class="portfolio-item fade-in">
+          <img src="portfolio-paving.jpg" alt="Road Paving Operations" loading="lazy">
+          <div class="portfolio-overlay">
+            <h4>Road Paving Operations</h4>
+            <p>Construction — Grand Anse</p>
+          </div>
+        </div>
+        <div class="portfolio-item fade-in">
+          <img src="portfolio-highway.jpg" alt="Highway Resurfacing" loading="lazy">
+          <div class="portfolio-overlay">
+            <h4>Highway Resurfacing</h4>
+            <p>Infrastructure — Port Louis</p>
+          </div>
+        </div>
+        <div class="portfolio-item fade-in">
+          <video autoplay muted loop playsinline preload="metadata" poster="">
+            <source src="portfolio-coastal-highway.mp4" type="video/mp4">
+          </video>
+          <div class="portfolio-overlay">
+            <h4>Coastal Highway</h4>
+            <p>Infrastructure — Carriacou</p>
+          </div>
+        </div>
+        <div class="portfolio-item fade-in">
+          <video autoplay muted loop playsinline preload="metadata" poster="">
+            <source src="portfolio-equipment-convoy.mp4" type="video/mp4">
+          </video>
+          <div class="portfolio-overlay">
+            <h4>Heavy Equipment Transport</h4>
+            <p>Infrastructure — St. George's</p>
+          </div>
+        </div>
+      </div>
+      <p class="portfolio-note fade-in">
+        Want to see more? Follow us on <a href="https://instagram.com/tekklife_gnd" target="_blank" rel="noopener">@tekklife_gnd</a> for our latest aerial work across the Caribbean.
+      </p>
+    </div>
+  </section>
+
+  <section id="why-us">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-label">Why Choose Us</div>
+        <h2 class="section-title">The TEKKLIFE Advantage</h2>
+        <p class="section-desc">Professional. Reliable. TEKKLIFE.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card fade-in">
+          <div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+          <h3>High-Quality Footage</h3>
+          <p>4K/60fps cinematic aerial footage with professional color grading and editing.</p>
+        </div>
+        <div class="why-card fade-in">
+          <div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <h3>Fast Turnaround</h3>
+          <p>Quick delivery timelines to meet your deadlines without sacrificing quality.</p>
+        </div>
+        <div class="why-card fade-in">
+          <div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3>Professional & Reliable</h3>
+          <p>Experienced pilots with a track record of safe, consistent, and dependable service.</p>
+        </div>
+        <div class="why-card fade-in">
+          <div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+          <h3>Licensed & Insured</h3>
+          <p>Full certification and insurance coverage for complete peace of mind on every flight.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-label">Get In Touch</div>
+        <h2 class="section-title">Let's Bring Your Vision to Life</h2>
+        <p class="section-desc">Ready to elevate your project? Contact us for a free consultation and quote.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info fade-in">
+          <h3>Contact Information</h3>
+          <p>We serve Grenada and the entire Caribbean region. Reach out and let's discuss how we can help capture your vision from above.</p>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <h4>Phone</h4>
+              <a href="tel:+14735349201">1-473-534-9201</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <h4>Email</h4>
+              <a href="mailto:keldonn941@gmail.com">keldonn941@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <h4>Business Instagram</h4>
+              <a href="https://instagram.com/tekklife_gnd" target="_blank" rel="noopener">@tekklife_gnd</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <h4>Location</h4>
+              <p>Serving Grenada and the Caribbean</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form fade-in">
+          <form id="contactForm" action="mailto:keldonn941@gmail.com" method="post" enctype="text/plain">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Name *</label>
+                <input type="text" id="name" name="name" placeholder="Your name" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" placeholder="your@email.com" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="service">Service Interest</label>
+              <select id="service" name="service">
+                <option value="">Select a service</option>
+                <option>Construction & Infrastructure</option>
+                <option>Real Estate</option>
+                <option>Tourism & Hospitality</option>
+                <option>Business Marketing</option>
+                <option>Events</option>
+                <option>Inspections</option>
+                <option>Land & Development</option>
+                <option>Marine</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Message *</label>
+              <textarea id="message" name="message" placeholder="Tell us about your project..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" id="submitBtn">Send Message</button>
+            <div class="form-status" id="formStatus"></div>
+            <p class="direct-email-fallback">Or email us directly at <a href="mailto:keldonn941@gmail.com">keldonn941@gmail.com</a></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo"><div class="logo-icon"></div>TEKK<span>LIFE</span></a>
+        <p>Professional drone services capturing perspectives that make an impact. Serving Grenada and the Caribbean with cinematic aerial solutions.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#why-us">Why TEKKLIFE</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Real Estate</a></li>
+          <li><a href="#services">Events</a></li>
+          <li><a href="#services">Construction</a></li>
+          <li><a href="#services">Inspections</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://instagram.com/tekklife_gnd" target="_blank" rel="noopener">@tekklife_gnd</a></li>
+          <li><a href="mailto:keldonn941@gmail.com">Email Us</a></li>
+          <li><a href="tel:+14735349201">1-473-534-9201</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#" id="privacyLink">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 TEKKLIFE Drone Services. All rights reserved.</p>
+      <div>
+        <span>Site by <a href="https://instagram.com/Zetavanti" target="_blank" rel="noopener">@Zetavanti</a></span>
+        <span style="margin:0 8px;color:var(--border-light)">|</span>
+        <a href="#" id="privacyLink2">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="privacyModal">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <h2>Privacy Policy</h2>
+      <p><strong>Last updated:</strong> August 2026</p>
+
+      <h3>1. Information We Collect</h3>
+      <p>When you contact us through our website, we collect your name, email address, phone number (if provided), and the details of your inquiry. This information is used solely to respond to your request and provide our drone services.</p>
+
+      <h3>2. How We Use Your Information</h3>
+      <p>We use your contact information to communicate with you about your project, provide quotes, schedule services, and deliver completed work. We do not sell, rent, or share your personal information with third parties for marketing purposes.</p>
+
+      <h3>3. Data Storage</h3>
+      <p>Your information is stored securely and retained only for as long as necessary to fulfill the purposes for which it was collected, or as required by applicable law.</p>
+
+      <h3>4. Your Rights</h3>
+      <p>You have the right to access, correct, or delete your personal information. To exercise these rights, please contact us at keldonn941@gmail.com.</p>
+
+      <h3>5. Cookies & Analytics</h3>
+      <p>This website does not use tracking cookies or third-party analytics. We respect your privacy and do not monitor your browsing behavior.</p>
+
+      <h3>6. Contact</h3>
+      <p>If you have any questions about this Privacy Policy, please contact us at <a href="mailto:keldonn941@gmail.com" style="color:var(--accent)">keldonn941@gmail.com</a>.</p>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+      }, 1500);
+    });
+
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileNavOverlay = document.getElementById('mobileNavOverlay');
+    const mobileNavClose = document.getElementById('mobileNavClose');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    function openMobileMenu() {
+      mobileNav.classList.add('open');
+      mobileNavOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMobileMenu() {
+      mobileNav.classList.remove('open');
+      mobileNavOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    mobileMenuBtn.addEventListener('click', openMobileMenu);
+    mobileNavClose.addEventListener('click', closeMobileMenu);
+    mobileNavOverlay.addEventListener('click', closeMobileMenu);
+    mobileNavLinks.forEach(link => link.addEventListener('click', closeMobileMenu));
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    const contactForm = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const formStatus = document.getElementById('formStatus');
+
+    contactForm.addEventListener('submit', function(e) {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !message) {
+        e.preventDefault();
+        formStatus.textContent = 'Please fill in all required fields.';
+        formStatus.className = 'form-status error';
+        return;
+      }
+
+      submitBtn.textContent = 'Opening Email...';
+      submitBtn.disabled = true;
+
+      setTimeout(() => {
+        submitBtn.textContent = 'Send Message';
+        submitBtn.disabled = false;
+        formStatus.textContent = 'Email client opened. If it did not open, please email us directly at keldonn941@gmail.com';
+        formStatus.className = 'form-status success';
+      }, 2000);
+    });
+
+    const privacyModal = document.getElementById('privacyModal');
+    const modalClose = document.getElementById('modalClose');
+
+    function openModal(e) {
+      if (e) e.preventDefault();
+      privacyModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      privacyModal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('privacyLink').addEventListener('click', openModal);
+    document.getElementById('privacyLink2').addEventListener('click', openModal);
+    modalClose.addEventListener('click', closeModal);
+    privacyModal.addEventListener('click', (e) => {
+      if (e.target === privacyModal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && privacyModal.classList.contains('open')) closeModal();
+    });
+  </script>
+</body>
+</html>
